@@ -6,20 +6,90 @@
 # Review the course-provided movement flowchart before completing this file.
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+          
+         
+          Inventory[]
+          SET Testing Room
+          You are in Testing Room 
+          
+          enter Move:
+          INPUT go east
+          SET Research Lab
+          OUTPUT You are in the Research Lab
+          * KEYCARD *
+          enter move:
+          INPUT get keycard
+          keycard grabbed!
+          Inventory["Keycard"]
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+      
+          enter move:
+          INPUT go north
+          SET Medical Bay
+          OUTPUT You are in the Medical Bay
+          * Med Kit *
+          enter move:
+          INPUT get med kit
+          med kit grabbed!
+          Inventory["Keycard", "Med Kit"]
 
-# TODO 2: Prompt for and receive the player's movement command.
+          enter move:
+          INPUT go west
+          SET SOS room
+          OUTPUT You are in the SOS room
+          * flare gun *
+          enter move:
+          INPUT get flare gun
+          OUTPUT flare gun grabbed!
+          Inventory["keycard", "med kit", "flare gun"]
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+          enter move:
+          INPUT go south
+          SET kitchen
+          OUTPUT You are in the Kitchen
+          * food *
+          enter move:
+          INPUT get food
+          OUTPUT food grabbed!
+          Inventory["keycard", "med kit", "flare gun", "food"]
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+          enter move:
+          INPUT get gun
+          OUTPUT That is not a valid move!!! 
+          Inventory["keycard", "med kit", "flare gun", "food"]
+          
+          enter move:
+          INPUT go west
+          OUTPUT That is not a valid move!!!
+          Inventory["keycard", "med kit", "flare gun", "food"]
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+          enter move:
+          INPUT go east
+          SET Testing Room
+          OUTPUT You are in the Testing Room
+          Inventory["keycard", "med kit", "flare gun", "food"]
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+          enter move:
+          INPUT go south 
+          SET Armory
+          OUTPUT You are in the Armory
+          * gun *
+          INPUT get gun
+          OUTPUT gun grabbed!
+          Inventory["keycard", "med kit", "flare gun", "food", "gun"]
+
+          enter move:
+          INPUT go up
+          OUTPUT That is not a valid move!!!
+          Inventory["keycard", "med kit", "flare gun", "food", "gun"]
+
+          enter move:
+          INPUT go east
+          * mutant test subject *
+          OUTPUT GAME OVER you did not get rescued! 
+          Try again....quit
+          
+          
+          
+      
+
