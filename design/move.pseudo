@@ -7,19 +7,42 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
 
-# TODO 2: Prompt for and receive the player's movement command.
-
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
-
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
-
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
-
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+          SET Testing Room
+          You are in Testing Room
+ 
+         
+         While player room is not villain current room
+              INPUT player move
+	    
+               Enter move
+          	   INPUT go east
+	        IF player room is testing room and player move is east: 
+	            SET Research Lab
+                  OUTPUT You are in the Research Lab
+          
+	  
+	        Enter move
+	        INPUT go up
+	        OUTPUT That is not a valid move!!!
+	    
+	        Enter move 
+	        INPUT go west
+	        ELIF player room is Testing room and move is west
+	            SET Armory
+	            OUTPUT You are in the Armory 
+	    
+	         Enter move
+	         INPUT go west
+	        ELIF player  room is  Armory and move is west
+	             OUTPUT That is not a valid move!!!
+	    
+	        Enter move
+	        INPUT go north
+	        ELIF player room is Research Lab and move is north 
+	            SET Mutant test subject
+	            OUTPUT The mutant test subject has found you!!!!! GAME OVER
+		          BREAK
+	    
+		   ELSE
+		       That is not a valid move!!!
