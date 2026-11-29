@@ -9,23 +9,44 @@
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
-
-    # TODO 2: Prompt for and receive the player's get-item command.
-
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
-
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
-
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
-
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
-
+        IF current room is research lab and item requested is keycard
+        ALLOW COLLECTION
+         * You see a KEYCARD *
+          enter move:
+          INPUT get keycard
+          OUTPUT keycard grabbed!
+          SET Inventory["Keycard"]
+        ELIF current room is medical bay  and item requested is med kit
+        ALLOW COLLECTION
+        * You see a Med Kit *
+          enter move:
+          INPUT get med kit
+          med kit grabbed!
+          SET Inventory["Keycard", "Med Kit"]
+        ELIF current_room is SOS room and item requested is flare gun
+        ALLOW COLLECTION
+        * You see a flare gun *
+          enter move:
+          INPUT get flare gun
+          OUTPUT flare gun grabbed!
+          SET Inventory["keycard", "med kit", "flare gun"]
+        ELIF current room is armory and item requested is gun
+        ALLOW COLLECTION
+        * You see a gun * 
+          enter move:
+          INPUT get antidote
+          OUTPUT That item is not in this room!!!
+          enter move:
+          Inventory["keycard", "med kit", "flare gun"]
+         ELIF current room is kitchen and item requested is food
+         ALLOW COLLECTION
+          enter move:
+          INPUT get tool
+          OUTPUT That is not a valid item!!!
+          enter move:
+          Inventory["keycard", "med kit", "flare gun"]
+    	   Else
+  			   OUTPUT That is not a valid item!!!
 END get_item
 
 
